@@ -1,18 +1,20 @@
 """Build the Hyvmind five-node graph of the Constitution of India.
 
 The graph is a single curation, `Constitution of India (v1)`, holding:
-  * the Preamble: swarm `Preamble (v1)`, 15 locations Preamble.1..15 (one
-    law token each, its exact words in `content`), the 7 Preamble rules as
-    interpretations;
+  * the Preamble: swarm `Preamble (v1)`, 15 locations `Preamble.1 (v1)` ..
+    `Preamble.15 (v1)` (one law token each, named after the chunk text plus
+    ` (v1)`, no `content` attribute), the 7 Preamble rules as interpretations;
   * Parts I..XXII (incl. IVA, IXA, IXB, XIVA): one swarm per Part
     (`Part {roman}. {Title} (v1)`), each article a location
-    (`Article 19. Protection of ...`), each clause a law token (`19(1)(a)`,
-    its exact words in `content`), and each rule from data/rules/<art>.json an
-    interpretation token (`Automated Interpretation 1..n`); omitted articles
-    and clauses are kept, from their last in-force text;
-  * the Schedules: swarm `Schedules (v1)`, 12 locations (`1st Schedule` ..
-    `12th Schedule`), every entry/subclause a law token (`Part B.4.(1)`,
-    `List I.1`, `1.(a)`, ...), its exact words in `content`.
+    (`Article 19. Protection of ... (v1)`), each clause a law token
+    (`19(1)(a) (v1)`, its exact words in `content`), and each rule from
+    data/rules/<art>.json an interpretation token
+    (`Automated Interpretation 1..n (v1)`); omitted articles and clauses are
+    kept, from their last in-force text;
+  * the Schedules: swarm `Schedules (v1)`, 12 locations (`1st Schedule (v1)` ..
+    `12th Schedule (v1)`), every entry/subclause a law token
+    (`Part B.4.(1) (v1)`, `List I.1 (v1)`, `1.(a) (v1)`, ...), its exact words
+    in `content`.
 
 Outputs:
 
@@ -22,8 +24,8 @@ Outputs:
                                    SourcesView "import graph" (parseSourceGraphZip),
                                    committed at the repo root as the downloadable v1
 
-Swarms are versioned in their names: every swarm ends with " (v1)".  Anyone
-extending the graph changes the version number of the swarm they modify.
+Node names are versioned: every node ends with " (v1)".  Anyone extending the
+graph changes the version number of the swarm they modify.
 
 Run:
 
@@ -833,6 +835,7 @@ LOCATION_ATTRIBUTES = {"370": [("status", "inoperative")]}
 
 
 def _new_location(graph, swarm_id, name, attrs=()):
+    name = f"{name} (v1)"
     safe_name(name)
     lid = f"{swarm_id}@{name}"
     graph["locations"].append({"id": lid, "name": name, "type": "location",
@@ -842,6 +845,7 @@ def _new_location(graph, swarm_id, name, attrs=()):
 
 
 def _new_law_token(graph, loc_id, name, text):
+    name = f"{name} (v1)"
     safe_name(name)
     tid = f"{loc_id}@{name}"
     text = text.strip()
@@ -858,7 +862,7 @@ def _add_interps(graph, law_id, cite, rules, idxs, pages):
         page = pages[ri]
         if page is None:
             raise ValueError(f"no page recorded for rule {ri} of {cite}")
-        iname = f"Automated Interpretation {n}"
+        iname = f"Automated Interpretation {n} (v1)"
         iid = f"{law_id}@{iname}"
         url = f"[Constitution of India (2026), p. {page}]({PDF_URL}#page={page})"
         graph["interpretationTokens"].append({
@@ -895,10 +899,12 @@ def build_preamble(graph, today_words):
         assign[j].append(i)
     total = 0
     for j, chunk in enumerate(PREAMBLE_CHUNKS):
-        name = f"Preamble.{j + 1}"
-        loc_id = _new_location(graph, swarm_id, name)
-        law_id = _new_law_token(graph, loc_id, name, chunk)
-        _add_interps(graph, law_id, name, rules, assign.get(j, []), pages)
+        loc_name = f"Preamble.{j + 1}"
+        loc_id = _new_location(graph, swarm_id, loc_name)
+        # ':' is a forbidden node-name character; drop the trailing one on chunk 8.
+        title = chunk[:-1] if chunk.endswith(":") else chunk
+        law_id = _new_law_token(graph, loc_id, title, "")
+        _add_interps(graph, law_id, loc_name, rules, assign.get(j, []), pages)
         total += len(assign.get(j, []))
     return total
 
