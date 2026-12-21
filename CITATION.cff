@@ -1,10 +1,9 @@
 cff-version: 1.2.0
-title: "Indian Constitutional Law: A Hyvmind Curation (v1)"
+title: "A Knowledge Graph on Indian Constitutional Law (v1)"
 message: "If you use this work, please cite it as below."
 type: software
 authors:
-  - family-names: Singh
-    given-names: Anshuman
+  - name: "Hyvmind Contributors"
 repository-code: "https://github.com/relatively-autonomous/hm-ind-const"
 url: "https://github.com/relatively-autonomous/hm-ind-const/releases/tag/v1"
 abstract: >-
