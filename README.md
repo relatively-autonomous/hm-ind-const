@@ -2,7 +2,7 @@
 
 Version 1 base for **Indian Constitutional Law** graphs for [Hyvmind](https://github.com/relatively-autonomous/hyvmind).
 
-**Download v1:** [`constitution-of-india.zip`](https://github.com/relatively-autonomous/hm-ind-const/releases/download/v1/constitution-of-india.zip) (4.2 MB, GitHub Release [v1](https://github.com/relatively-autonomous/hm-ind-const/releases/tag/v1)) — sha256 `02172337ba215d2725334ad8478e0c00a0c6bbc0de67e5fce4a227ea319a721c`
+**Download v1:** [`constitution-of-india.zip`](https://github.com/relatively-autonomous/hm-ind-const/releases/download/v1/constitution-of-india.zip?rev=046b7bf) (4.4 MB, GitHub Release [v1](https://github.com/relatively-autonomous/hm-ind-const/releases/tag/v1)) — sha256 `046b7bf14e21e51111e62615818e9e0ed68195152811aadd8730181684d6026a`
 
 ## What this is
 
@@ -43,7 +43,7 @@ Every node name — curation, swarm, location, law token and interpretation toke
 
 The ZIP layout holds one folder per node: `Constitution of India (v1)/<swarm>/<location>/<law token>/`. Inside a law-token folder, `_attributes.md` (YAML frontmatter) carries its `content`, and `Automated Interpretation n (v1).md` files (frontmatter + markdown body) are the interpretation tokens. A location folder carries `_attributes.md` when the location has attributes (in v1, only Article 370's `status: inoperative`). Names starting with `_` are reserved metadata; `@` is the path separator and must not appear in names. Edges come only from the hierarchy and `{name}` references in interpretation bodies.
 
-The full ZIP is ~4.2 MB (~6.4 MB JSON): fine on localhost, but importing it whole into hyvmind.app may exceed the browser's localStorage quota — split by swarm if needed.
+The full ZIP is ~4.4 MB (~6.6 MB JSON): fine on localhost, but importing it whole into hyvmind.app may exceed the browser's localStorage quota — split by swarm if needed.
 
 ## Extending the curation
 
