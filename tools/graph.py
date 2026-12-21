@@ -98,6 +98,8 @@ PREAMBLE_CHUNKS = [
 ]
 CREATOR = "leanvidhan"
 CREATED_AT = 0
+PDF_URL = "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf"
+RULE_PAGES = json.load(open(ROOT / "data" / "rule_pages.json", encoding="utf8"))
 
 # ---------------------------------------------------------------------------
 # Names: Title Case for swarms and locations
@@ -845,14 +847,18 @@ def _new_law_token(graph, loc_id, name, text):
     return tid
 
 
-def _add_interps(graph, law_id, cite, rules, idxs):
+def _add_interps(graph, law_id, cite, rules, idxs, pages):
     for n, ri in enumerate(idxs, 1):
         r = rules[ri]
+        page = pages[ri]
+        if page is None:
+            raise ValueError(f"no page recorded for rule {ri} of {cite}")
         iname = f"Automated Interpretation {n}"
         iid = f"{law_id}@{iname}"
+        url = f"[Constitution of India (2026), p. {page}]({PDF_URL}#page={page})"
         graph["interpretationTokens"].append({
             "id": iid, "name": iname, "type": "interpEntity", "parentId": law_id,
-            "content": rule_body(r), "attributes": rule_attributes(r, cite),
+            "content": rule_body(r), "attributes": rule_attributes(r, cite) + [attr("url", url)],
             "sources": [], "creator": CREATOR, "createdAt": CREATED_AT})
 
 
@@ -871,6 +877,8 @@ def build_preamble(graph, today_words):
         starts.append(pos)
         pos += len(ch) + 1
     rules = json.load(open(ROOT / "data" / "rules" / "PREAMBLE.json", encoding="utf8")).get("rules", [])
+    pages = RULE_PAGES["PREAMBLE"]
+    assert len(pages) == len(rules)
     ct, cidx = _core_positions(full)
     assign = defaultdict(list)
     for i, r in enumerate(rules):
@@ -885,7 +893,7 @@ def build_preamble(graph, today_words):
         name = f"Preamble.{j + 1}"
         loc_id = _new_location(graph, swarm_id, name)
         law_id = _new_law_token(graph, loc_id, name, chunk)
-        _add_interps(graph, law_id, name, rules, assign.get(j, []))
+        _add_interps(graph, law_id, name, rules, assign.get(j, []), pages)
         total += len(assign.get(j, []))
     return total
 
@@ -918,10 +926,13 @@ def build():
             v = V[art]
             loc_id = _new_location(graph, swarm_id, location_name(art, v["title"]))
             tokens, assign, rules = analyse_article(art, v)
+            pages = RULE_PAGES.get(art, [])
+            if rules:
+                assert len(pages) == len(rules), (art, len(pages), len(rules))
             for tok in tokens:
                 cite = tok["cite"]
                 law_id = _new_law_token(graph, loc_id, cite, tok["text"])
-                _add_interps(graph, law_id, cite, rules, assign.get(cite, []))
+                _add_interps(graph, law_id, cite, rules, assign.get(cite, []), pages)
                 total_rules += len(assign.get(cite, []))
     rows = {r["id"]: r for r in map(json.loads, open(ROOT / "data" / "today.jsonl", encoding="utf8")) if "words" in r}
     sched_swarm = _new_swarm(graph, SCHEDULES_SWARM)
@@ -968,10 +979,14 @@ def check_graph(graph):
         tok = by_type["lawTokens"][i["parentId"]]
         assert i["type"] == "interpEntity" and i["id"] == f'{tok["id"]}@{i["name"]}'
         assert i["attributes"], i["id"]
+        assert [a["key"] for a in i["attributes"]].count("url") == 1
         for a in i["attributes"]:
             assert a["key"] and a["weightedValues"]
             for w in a["weightedValues"]:
                 assert set(w) == {"value", "weight"} and isinstance(w["value"], str)
+        u = next(a for a in i["attributes"] if a["key"] == "url")["weightedValues"][0]["value"]
+        assert u.startswith("[Constitution of India (2026), p. ") and u.endswith("](" + PDF_URL + "#page=") is False
+        assert PDF_URL + "#page=" in u and u.endswith(")")
     return True
 
 
