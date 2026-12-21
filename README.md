@@ -39,9 +39,9 @@ This repository serves version 1 of one curation, **`Constitution of India (v1)`
 1. Download [`constitution-of-india.zip`](https://github.com/relatively-autonomous/hm-ind-const/releases/download/v1/constitution-of-india.zip) from the [v1 release](https://github.com/relatively-autonomous/hm-ind-const/releases/tag/v1).
 2. In Hyvmind: **Graphs/Sources → import graph** (`parseSourceGraphZip`) and pick the ZIP.
 
-The ZIP layout holds one folder per node: `Constitution of India (v1)/<swarm>/<location>/<law token>/`. Inside a law-token folder, `_attributes.md` (YAML frontmatter) carries its `content`, and `Automated Interpretation n.md` files (frontmatter + markdown body) are the interpretation tokens. Names starting with `_` are reserved metadata; `@` is the path separator and must not appear in names. Edges come only from the hierarchy and `{name}` references in interpretation bodies.
+The ZIP layout holds one folder per node: `Constitution of India (v1)/<swarm>/<location>/<law token>/`. Inside a law-token folder, `_attributes.md` (YAML frontmatter) carries its `content`, and `Automated Interpretation n.md` files (frontmatter + markdown body) are the interpretation tokens. A location folder carries `_attributes.md` when the location has attributes (in v1, only Article 370's `status: inoperative`). Names starting with `_` are reserved metadata; `@` is the path separator and must not appear in names. Edges come only from the hierarchy and `{name}` references in interpretation bodies.
 
-The full ZIP is ~3.9 MB (~5.7 MB JSON): fine on localhost, but importing it whole into hyvmind.app may exceed the browser's localStorage quota — split by swarm if needed.
+The full ZIP is ~4.2 MB (~6.4 MB JSON): fine on localhost, but importing it whole into hyvmind.app may exceed the browser's localStorage quota — split by swarm if needed.
 
 ## Extending the curation
 
