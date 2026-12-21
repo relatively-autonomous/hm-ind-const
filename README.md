@@ -1,6 +1,6 @@
 # hm-ind-const
 
-Version 1 base of the **Indian constitutional law** curation for [Hyvmind](https://github.com/relatively-autonomous/hyvmind): the Constitution of India as a five-node knowledge graph, ready to import and extend.
+Version 1 base for **Indian Constitutional Law** graphs for [Hyvmind](https://github.com/relatively-autonomous/hyvmind).
 
 **Download v1:** [`constitution-of-india.zip`](https://github.com/relatively-autonomous/hm-ind-const/releases/download/v1/constitution-of-india.zip) (4.2 MB, GitHub Release [v1](https://github.com/relatively-autonomous/hm-ind-const/releases/tag/v1)) — sha256 `02172337ba215d2725334ad8478e0c00a0c6bbc0de67e5fce4a227ea319a721c`
 
@@ -12,7 +12,7 @@ Hyvmind organises legal knowledge as a strict five-level hierarchy:
 curation → swarm → location → lawEntity (law token) → interpEntity (interpretation token)
 ```
 
-This repository serves version 1 of one curation, **`Constitution of India (v1)`**. It is built by taking the data of [leanvidhan](https://github.com/Kuberwastaken/leanvidhan) (the Indian Constitution Lean formalisation project, forked here) and mapping it onto Hyvmind's five-node hierarchy. The original leanvidhan data, Lean sources, tools and site stay in the repo as the source from which the graph is generated; this repo is not for Lean development of leanvidhan itself.
+This repository serves version 1 of one curation, **`Constitution of India (v1)`**. It is built by taking the data of [leanvidhan](https://github.com/Kuberwastaken/leanvidhan) (the Indian Constitution Lean formalisation project) and mapping it onto Hyvmind's five-node hierarchy. The original leanvidhan data, Lean sources, tools and site stay in the repo as the source from which the graph is generated; this repo is not for Lean development of leanvidhan itself.
 
 ## What v1 contains
 
@@ -64,7 +64,7 @@ Keep the five-node ladder strict (swarm under curation, location under swarm, la
 | `tools/graph.py` | Builder + validator + local server; `python tools/graph.py` rebuilds `data/graph.json`, `build/graph/` and the ZIP |
 | `graph-ui/` | Hyvmind's graph detail UI ported for viewing the graph on localhost (see its README; files copied from hyvmind are GPL-3.0) |
 | `build/` | Generated tree `build/graph/` and UI build `build/graph-ui/` (gitignored) |
-| `data/`, `Leanvidhan/`, `tools/`, `site/`, `docs/` | leanvidhan source data, Lean formalisation, tools and site (forked from `Kuberwastaken/leanvidhan`) |
+| `data/`, `Leanvidhan/`, `tools/`, `site/`, `docs/` | leanvidhan source data, Lean formalisation, tools and site |
 
 ## Build, serve, preview
 
