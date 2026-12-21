@@ -82,7 +82,3 @@ cd graph-ui && pnpm dev                    # UI hot reload on :5173, proxies /gr
 - Rule quotes are read from `data/`, never hard-coded. Change rule attachment via `OVERRIDES` (article, exact line prefix, citation) or the parent-lead heuristic in `parse_lines`.
 - Changing the Preamble split means editing `PREAMBLE_CHUNKS`; the build fails if it no longer joins to the Preamble text.
 - Validation after a build: all 2,623 rules mapped, all 2,909 `_attributes.md` in the ZIP parse as YAML, `unzip -t` clean, counts as above.
-
-## Credits and licences
-
-The graph is derived from [leanvidhan](https://github.com/Kuberwastaken/leanvidhan) by Kuber Mehta (Apache 2.0), forked here as the source data, Lean formalisation and tools. [Hyvmind](https://github.com/relatively-autonomous/hyvmind) supplies the five-node hierarchy and the graph UI; files in `graph-ui/` copied from hyvmind remain GPL-3.0 (see `graph-ui/README.md`). The text of the Constitution and of Acts is not ours to license; see [NOTICE](NOTICE) and [LICENSE](LICENSE).
