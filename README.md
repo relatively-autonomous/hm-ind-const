@@ -51,7 +51,6 @@ Anyone can extend v1 by editing the ZIP directly: unzip it, add or edit nodes/la
 
 - When you modify a swarm (add/edit/remove any node, token or interpretation inside it), **bump that swarm's version number** in its name: `Part III. Fundamental Rights (ver 1)` → `Part III. Fundamental Rights (ver 2)`.
 - Swarms you did not touch keep `(ver 1)`.
-- A new swarm starts at `(ver 1)`.
 
 Keep the five-node ladder strict (swarm under curation, location under swarm, law token under location, interpretation under law token; no skipping levels), keep node names free of `@ / \ : * ? " < > |`, and keep the law token's exact words in its `content` attribute. If you rebuild with `tools/graph.py`, the same rule applies to the swarm names in `PARTS`, `PREAMBLE_SWARM` and `SCHEDULES_SWARM`.
 
