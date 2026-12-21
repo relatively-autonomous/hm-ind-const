@@ -2,7 +2,7 @@
 
 Version 1 base of the **Indian constitutional law** curation for [Hyvmind](https://github.com/relatively-autonomous/hyvmind): the Constitution of India as a five-node knowledge graph, ready to import and extend.
 
-**Download v1:** [`constitution-of-india.zip`](https://github.com/relatively-autonomous/hm-ind-const/releases/download/v1/constitution-of-india.zip) (4.2 MB, GitHub Release [v1](https://github.com/relatively-autonomous/hm-ind-const/releases/tag/v1)) — sha256 `8dbbd9a8727c21d368cb6a632ef7a8debfffea5a0ad599b6123edc822f650f35`
+**Download v1:** [`constitution-of-india.zip`](https://github.com/relatively-autonomous/hm-ind-const/releases/download/v1/constitution-of-india.zip) (4.2 MB, GitHub Release [v1](https://github.com/relatively-autonomous/hm-ind-const/releases/tag/v1)) — sha256 `42db57514f52fab24ecaf89f60a791df55555d3b1a19f167ee816430415a5156`
 
 ## What this is
 
@@ -28,7 +28,7 @@ This repository serves version 1 of one curation, **`Constitution of India`**. I
 
 ### How the data maps
 
-- **Locations** — every row of `data/today.jsonl` becomes an article location (titles from `gen_lean.versions()`, Title-Cased, `etc.` keeps its full stop; quotes become `'`). Omitted articles and clauses are kept from their last in-force text from the replay history (falling back to the 1949 adopted text), e.g. `19(1)(f)`, `371(1)`, `214(2)`, `366(21)`; `268A` (never in force) is a location with no law tokens.
+- **Locations** — every row of `data/today.jsonl` becomes an article location (titles from `gen_lean.versions()`, Title-Cased, `etc.` keeps its full stop; quotes become `'`). Omitted articles and clauses are kept from their last in-force text from the replay history (falling back to the 1949 adopted text), e.g. `19(1)(f)`, `371(1)`, `214(2)`, `366(21)`; `268A` (never in force) is a location with no law tokens. Article 370 carries the location attribute `status: inoperative` (C.O. 273, 6 August 2019) although the 2026 print shows its old body.
 - **Law tokens** — clauses parsed from the replayed text: `(1)`, `(a)`, `(i)` markers become `19(1)(a)`; unnumbered provisions become one token (`21`). Multi-letter labels `(aa)/(ba)/(bb)/(bc)/(cc)` and wrapped continuation lines are handled. Chapeau-only clauses with no words before their subclauses (`6(b)`, `112(3)(d)`, `233A(a)`, `239AA(2),(3),(7)`, `371A(2)(e)`) exist as citation-only tokens without `content`.
 - **Interpretations** — each rule in `data/rules/<art>.json` and `data/rules/PREAMBLE.json` becomes one interpretation token, attached to the law token where its quote starts (quotes are matched by letters/digits/parentheses only, so punctuation and casing don't matter). Unmarked continuation lines default to the previous marker's token; `OVERRIDES` and a parent-lead rule in `parse_lines` fix exceptions. Several rules can share a law token.
 - **Preamble** — `PREAMBLE_CHUNKS` in `tools/graph.py` is the agreed split of the 554-character Preamble; each chunk is a location `Preamble.1`…`Preamble.15` with a law token of the same name. The 7 Preamble rules attach to the chunk where their quote starts (`.2`, `.9`, `.10`, `.11` twice, `.12`, `.15`).

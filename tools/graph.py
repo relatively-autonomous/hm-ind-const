@@ -827,12 +827,17 @@ def _new_swarm(graph, name):
     return sid
 
 
-def _new_location(graph, swarm_id, name):
+# The only location carrying attributes in v1: Article 370 is inoperative since
+# C.O. 273 (6 August 2019), though the 2026 print still shows its old body.
+LOCATION_ATTRIBUTES = {"370": [("status", "inoperative")]}
+
+
+def _new_location(graph, swarm_id, name, attrs=()):
     safe_name(name)
     lid = f"{swarm_id}@{name}"
     graph["locations"].append({"id": lid, "name": name, "type": "location",
-                               "parentId": swarm_id, "attributes": [], "sources": [],
-                               "creator": CREATOR, "createdAt": CREATED_AT})
+                               "parentId": swarm_id, "attributes": [attr(k, v) for k, v in attrs],
+                               "sources": [], "creator": CREATOR, "createdAt": CREATED_AT})
     return lid
 
 
@@ -924,7 +929,8 @@ def build():
         swarm_id = _new_swarm(graph, f"Part {part}. {title} (ver 1)")
         for art in part_ids[part]:
             v = V[art]
-            loc_id = _new_location(graph, swarm_id, location_name(art, v["title"]))
+            loc_id = _new_location(graph, swarm_id, location_name(art, v["title"]),
+                                   LOCATION_ATTRIBUTES.get(art, ()))
             tokens, assign, rules = analyse_article(art, v)
             pages = RULE_PAGES.get(art, [])
             if rules:
@@ -968,7 +974,11 @@ def check_graph(graph):
         assert s["id"] == f'{CURATION}@{s["name"]}'
     for l in graph["locations"]:
         sw = by_type["swarms"][l["parentId"]]
-        assert l["type"] == "location" and l["id"] == f'{sw["id"]}@{l["name"]}' and not l["attributes"]
+        assert l["type"] == "location" and l["id"] == f'{sw["id"]}@{l["name"]}'
+        for a in l["attributes"]:
+            assert a["key"] and a["weightedValues"]
+            for w in a["weightedValues"]:
+                assert set(w) == {"value", "weight"} and isinstance(w["value"], str)
     for t in graph["lawTokens"]:
         loc = by_type["locations"][t["parentId"]]
         assert t["type"] == "lawEntity" and t["id"] == f'{loc["id"]}@{t["name"]}'
@@ -1021,7 +1031,10 @@ def write_tree_and_zip(graph):
         (root / s["name"]).mkdir(parents=True)
     for l in graph["locations"]:
         sw = swarms[l["parentId"]]
-        (root / sw["name"] / l["name"]).mkdir(parents=True)
+        d = root / sw["name"] / l["name"]
+        d.mkdir(parents=True)
+        if l["attributes"]:
+            (d / "_attributes.md").write_text(frontmatter(l["attributes"]), "utf8", newline="\n")
     for t in graph["lawTokens"]:
         loc = locs[t["parentId"]]
         sw = swarms[loc["parentId"]]

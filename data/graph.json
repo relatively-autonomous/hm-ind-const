@@ -5147,7 +5147,17 @@
    "name": "Article 370. Temporary Provisions with Respect to the State of Jammu and Kashmir",
    "type": "location",
    "parentId": "Constitution of India@Part XXI. Temporary, Transitional and Special Provisions (ver 1)",
-   "attributes": [],
+   "attributes": [
+    {
+     "key": "status",
+     "weightedValues": [
+      {
+       "value": "inoperative",
+       "weight": 1
+      }
+     ]
+    }
+   ],
    "sources": [],
    "creator": "leanvidhan",
    "createdAt": 0
