@@ -2,7 +2,7 @@
 
 Version 1 base for **Indian Constitutional Law** graphs for [Hyvmind](https://github.com/relatively-autonomous/hyvmind).
 
-**Download v1:** [`constitution-of-india.zip`](https://github.com/relatively-autonomous/hm-ind-const/releases/download/v1/constitution-of-india.zip?rev=046b7bf) (4.4 MB, GitHub Release [v1](https://github.com/relatively-autonomous/hm-ind-const/releases/tag/v1)) — sha256 `046b7bf14e21e51111e62615818e9e0ed68195152811aadd8730181684d6026a`
+**Download v1:** [`constitution-of-india.zip`](https://github.com/relatively-autonomous/hm-ind-const/releases/download/v1/constitution-of-india.zip?rev=bb45c04) (5.4 MB, GitHub Release [v1](https://github.com/relatively-autonomous/hm-ind-const/releases/tag/v1)) — sha256 `bb45c043b2671f9cee8d3a8c741c1d249c024f97876c23ecb5fb2a0b9a93a272`
 
 ## What this is
 
@@ -22,11 +22,11 @@ This repository serves version 1 of one curation, **`Constitution of India (v1)`
 | Swarm | 28 | `Preamble (v1)`; `Part {roman}. {Title} (v1)` for Parts I–XXII (incl. IVA, IXA, IXB, XIVA); `Schedules (v1)` | no attributes |
 | Location | 533 | `Preamble.1 (v1)`…`Preamble.15 (v1)`; `Article {id}. {Title} (v1)` for all 506 articles (including the 35 omitted by amendment); `1st Schedule (v1)`…`12th Schedule (v1)` | no attributes, except Article 370: `status: inoperative` |
 | Law token (`lawEntity`) | 2,933 | citation plus ` (v1)`: article clauses `19(1)(a) (v1)` (or `21 (v1)` for unnumbered provisions); Preamble clause text verbatim plus ` (v1)` (trailing `:` dropped on chunk 8); schedule entries `Part B.4.(1) (v1)`, `List I.1 (v1)`, `1.(a) (v1)`, `IIIA (v1)` | attribute `content` = the clause's full exact words, untruncated (omitted when the clause has no own words; Preamble clauses have no `content` attribute) |
-| Interpretation token (`interpEntity`) | 2,623 | `Automated Interpretation 1 (v1)`, `2 (v1)`, … (numbered per law token) | attributes `kind`, `what`, `who`, `to`, `if`, `when`, `unless`, `num`, `citation` when present, plus `url` = markdown link `[Constitution of India (2026), p. N](…coi2026.pdf#page=N)` to the page in the official 2026 edition PDF where its quote starts; `content` = the `what` sentence |
+| Interpretation token (`interpEntity`) | 2,623 | `Automated Interpretation 1 (v1)`, `2 (v1)`, … (numbered per law token) | attributes `kind`, `what`, `who`, `to`, `if`, `when`, `unless`, `num`, `citation` when present, plus `url` = markdown link `[Constitution of India (2026), p. N](…coi2026.pdf#page=N)` to the page in the official 2026 edition PDF where its quote starts, `sources` = `[{name: "Constitution of India (2026), p. N", url: "…coi2026.pdf#page=N"}]`, and `content` = the `what` sentence |
 
 Every node name — curation, swarm, location, law token and interpretation token — ends with ` (v1)`. The `citation` attribute keeps the plain citation without the suffix.
 
-`edges` is empty in v1. `data/graph.json` is in Hyvmind's public read shape (`{revision, curations, swarms, locations, lawTokens, interpretationTokens, edges}`): node IDs are `@`-joined name paths; attributes are `[{key, weightedValues:[{value, weight}]}]`; `revision` is a placeholder (`1`) for Hyvmind's cache-busting counter, and `creator`/`createdAt` (`"leanvidhan"`, `0`) are placeholders that Hyvmind replaces with the importer on publish.
+`edges` is empty in v1. `data/graph.json` is in Hyvmind's public read shape (`{revision, curations, swarms, locations, lawTokens, interpretationTokens, edges}`): node IDs are `@`-joined name paths; attributes are `[{key, weightedValues:[{value, weight}]}]`; each law token's `sources` lists the unique sources of its interpretations; `revision` is a placeholder (`1`) for Hyvmind's cache-busting counter, and `creator`/`createdAt` (`"leanvidhan"`, `0`) are placeholders that Hyvmind replaces with the importer on publish.
 
 ### How the data maps
 
@@ -38,12 +38,12 @@ Every node name — curation, swarm, location, law token and interpretation toke
 
 ## Importing into Hyvmind
 
-1. Download [`constitution-of-india.zip`](https://github.com/relatively-autonomous/hm-ind-const/releases/download/v1/constitution-of-india.zip?rev=046b7bf) from the [v1 release](https://github.com/relatively-autonomous/hm-ind-const/releases/tag/v1).
+1. Download [`constitution-of-india.zip`](https://github.com/relatively-autonomous/hm-ind-const/releases/download/v1/constitution-of-india.zip?rev=bb45c04) from the [v1 release](https://github.com/relatively-autonomous/hm-ind-const/releases/tag/v1).
 2. In Hyvmind: **Graphs/Sources → import graph** (`parseSourceGraphZip`) and pick the ZIP.
 
-The ZIP layout holds one folder per node: `Constitution of India (v1)/<swarm>/<location>/<law token>/`. Inside a law-token folder, `_attributes.md` (YAML frontmatter) carries its `content`, and `Automated Interpretation n (v1).md` files (frontmatter + markdown body) are the interpretation tokens. A location folder carries `_attributes.md` when the location has attributes (in v1, only Article 370's `status: inoperative`). Names starting with `_` are reserved metadata; `@` is the path separator and must not appear in names. Edges come only from the hierarchy and `{name}` references in interpretation bodies.
+The ZIP layout holds one folder per node: `Constitution of India (v1)/<swarm>/<location>/<law token>/`. Inside a law-token folder, `_attributes.md` (YAML frontmatter) carries its `content`, `_sources.md` lists its source links as markdown links (`[Constitution of India (2026), p. N](…pdf#page=N)`), and `Automated Interpretation n (v1).md` files (frontmatter + markdown body) are the interpretation tokens. A location folder carries `_attributes.md` when the location has attributes (in v1, only Article 370's `status: inoperative`). Names starting with `_` are reserved metadata; `@` is the path separator and must not appear in names. Edges come only from the hierarchy and `{name}` references in interpretation bodies.
 
-The full ZIP is ~4.4 MB (~6.6 MB JSON): fine on localhost, but importing it whole into hyvmind.app may exceed the browser's localStorage quota — split by swarm if needed.
+The full ZIP is ~5.4 MB (~7.4 MB JSON): fine on localhost, but importing it whole into hyvmind.app may exceed the browser's localStorage quota — split by swarm if needed.
 
 ## Extending the curation
 

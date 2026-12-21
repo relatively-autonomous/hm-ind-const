@@ -19,7 +19,9 @@ The graph is a single curation, `Constitution of India (v1)`, holding:
 Outputs:
 
   data/graph.json                  the five-node graph in Hyvmind's read shape
-  build/graph/                     the markdown folder tree (inspect by hand)
+                                   (interpretation tokens and law tokens carry sources)
+  build/graph/                     the markdown folder tree (inspect by hand); each
+                                   law-token folder has `_sources.md` when it has sources
   constitution-of-india.zip        the same tree zipped for Hyvmind's
                                    SourcesView "import graph" (parseSourceGraphZip),
                                    committed at the repo root as the downloadable v1
@@ -865,10 +867,28 @@ def _add_interps(graph, law_id, cite, rules, idxs, pages):
         iname = f"Automated Interpretation {n} (v1)"
         iid = f"{law_id}@{iname}"
         url = f"[Constitution of India (2026), p. {page}]({PDF_URL}#page={page})"
+        source = {"name": f"Constitution of India (2026), p. {page}",
+                  "url": f"{PDF_URL}#page={page}"}
         graph["interpretationTokens"].append({
             "id": iid, "name": iname, "type": "interpEntity", "parentId": law_id,
             "content": rule_body(r), "attributes": rule_attributes(r, cite) + [attr("url", url)],
-            "sources": [], "creator": CREATOR, "createdAt": CREATED_AT})
+            "sources": [source], "creator": CREATOR, "createdAt": CREATED_AT})
+
+
+def attach_law_sources(graph):
+    """Set each law token's sources to the unique sources of its interpretations."""
+    by_law = defaultdict(list)
+    for i in graph["interpretationTokens"]:
+        by_law[i["parentId"]].extend(i["sources"])
+    for t in graph["lawTokens"]:
+        seen = set()
+        out = []
+        for s in by_law.get(t["id"], []):
+            key = (s["name"], s["url"])
+            if key not in seen:
+                seen.add(key)
+                out.append(s)
+        t["sources"] = out
 
 
 def _core_positions(text):
@@ -952,6 +972,7 @@ def build():
         loc_id = _new_location(graph, sched_swarm, loc_name)
         for cite, text in parse_schedule(sid, rows[sid]["words"], rows[sid]):
             _new_law_token(graph, loc_id, cite, text)
+    attach_law_sources(graph)
     return graph, total_rules
 
 
@@ -1003,6 +1024,9 @@ def check_graph(graph):
         u = next(a for a in i["attributes"] if a["key"] == "url")["weightedValues"][0]["value"]
         assert u.startswith("[Constitution of India (2026), p. ") and u.endswith("](" + PDF_URL + "#page=") is False
         assert PDF_URL + "#page=" in u and u.endswith(")")
+        assert len(i.get("sources", [])) == 1, i["id"]
+        src = i["sources"][0]
+        assert set(src) == {"name", "url"} and src["url"] == u[u.rindex("](") + 2:-1], i["id"]
     return True
 
 
@@ -1048,6 +1072,9 @@ def write_tree_and_zip(graph):
         d.mkdir(parents=True, exist_ok=True)
         if t["attributes"]:
             (d / "_attributes.md").write_text(frontmatter(t["attributes"]), "utf8", newline="\n")
+        if t["sources"]:
+            lines = [f"[{s['name']}]({s['url']})" for s in t["sources"]]
+            (d / "_sources.md").write_text("\n".join(lines) + "\n", "utf8", newline="\n")
         for i in interps.get(t["id"], []):
             md = frontmatter(i["attributes"]) + "\n" + i["content"].rstrip("\n") + "\n"
             (d / f"{i['name']}.md").write_text(md, "utf8", newline="\n")
