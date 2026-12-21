@@ -3,3 +3,7 @@ __pycache__/
 build/
 site/dist/
 *.olean
+
+# graph-ui deps
+graph-ui/node_modules/
+graph-ui/dist/
