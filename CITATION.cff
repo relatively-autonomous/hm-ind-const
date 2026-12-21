@@ -1,21 +1,21 @@
 cff-version: 1.2.0
-title: "Leanvidhan: India's Constitution as code a computer can check"
+title: "Indian Constitutional Law: A Hyvmind Curation (v1)"
 message: "If you use this work, please cite it as below."
 type: software
 authors:
-  - family-names: Mehta
-    given-names: Kuber
-repository-code: "https://github.com/Kuberwastaken/leanvidhan"
-url: "https://leanvidhan.kuber.studio"
+  - family-names: Singh
+    given-names: Anshuman
+repository-code: "https://github.com/relatively-autonomous/hm-ind-const"
+url: "https://github.com/relatively-autonomous/hm-ind-const/releases/tag/v1"
 abstract: >-
-  The Constitution of India, all 106 of its amendments as 710 exact edits, and 2,623 of its rules,
-  written in Lean 4 so that a computer can check every quotation and proof. Includes a language for
-  writing amendments and testing what they change.
+  Version 1 of the Indian Constitutional Law curation for Hyvmind: the Constitution of India as a
+  five-node knowledge graph (curation, swarm, location, law token, interpretation token), with
+  exact clause text and structured interpretations linked to the official 2026 edition PDF.
 keywords:
-  - Lean 4
-  - formal verification
   - Constitution of India
+  - Hyvmind
+  - knowledge graph
   - computational law
-  - rules as code
-license: Apache-2.0
-date-released: "2026-12-09"
+  - knowledge curation
+license: GPL-3.0-only
+date-released: "2026-12-21"
