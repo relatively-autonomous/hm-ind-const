@@ -74,11 +74,3 @@ cd graph-ui && pnpm install && pnpm build  # once, or after editing graph-ui (->
 python tools/graph.py --serve              # http://localhost:8765/ + /graph.json
 cd graph-ui && pnpm dev                    # UI hot reload on :5173, proxies /graph.json to :8765
 ```
-
-## For agents extending it
-
-- Never hand-edit `data/graph.json` or the ZIP without also updating what generates them; change `tools/graph.py` / the source `data/`, rebuild, and bump the modified swarm's version in its name.
-- `check_graph()` enforces the invariants (unique IDs, IDs equal to `parent@name` paths, no attributes on curation/swarm/location, law tokens only `content`, well-formed interp attributes); `data/graph.json` is written only after it passes.
-- Rule quotes are read from `data/`, never hard-coded. Change rule attachment via `OVERRIDES` (article, exact line prefix, citation) or the parent-lead heuristic in `parse_lines`.
-- Changing the Preamble split means editing `PREAMBLE_CHUNKS`; the build fails if it no longer joins to the Preamble text.
-- Validation after a build: all 2,623 rules mapped, all 2,909 `_attributes.md` in the ZIP parse as YAML, `unzip -t` clean, counts as above.
