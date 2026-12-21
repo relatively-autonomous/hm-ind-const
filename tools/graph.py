@@ -1,16 +1,16 @@
 """Build the Hyvmind five-node graph of the Constitution of India.
 
-The graph is a single curation, `Constitution of India`, holding:
-  * the Preamble: swarm `Preamble (ver 1)`, 15 locations Preamble.1..15 (one
+The graph is a single curation, `Constitution of India (v1)`, holding:
+  * the Preamble: swarm `Preamble (v1)`, 15 locations Preamble.1..15 (one
     law token each, its exact words in `content`), the 7 Preamble rules as
     interpretations;
   * Parts I..XXII (incl. IVA, IXA, IXB, XIVA): one swarm per Part
-    (`Part {roman}. {Title} (ver 1)`), each article a location
+    (`Part {roman}. {Title} (v1)`), each article a location
     (`Article 19. Protection of ...`), each clause a law token (`19(1)(a)`,
     its exact words in `content`), and each rule from data/rules/<art>.json an
     interpretation token (`Automated Interpretation 1..n`); omitted articles
     and clauses are kept, from their last in-force text;
-  * the Schedules: swarm `Schedules (ver 1)`, 12 locations (`1st Schedule` ..
+  * the Schedules: swarm `Schedules (v1)`, 12 locations (`1st Schedule` ..
     `12th Schedule`), every entry/subclause a law token (`Part B.4.(1)`,
     `List I.1`, `1.(a)`, ...), its exact words in `content`.
 
@@ -22,7 +22,7 @@ Outputs:
                                    SourcesView "import graph" (parseSourceGraphZip),
                                    committed at the repo root as the downloadable v1
 
-Swarms are versioned in their names: every swarm ends with " (ver 1)".  Anyone
+Swarms are versioned in their names: every swarm ends with " (v1)".  Anyone
 extending the graph changes the version number of the swarm they modify.
 
 Run:
@@ -48,9 +48,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 from replay import Book, Bad, CORE, core  # noqa: E402
 from gen_lean import versions  # noqa: E402
 
-CURATION = "Constitution of India"
-PREAMBLE_SWARM = "Preamble (ver 1)"
-SCHEDULES_SWARM = "Schedules (ver 1)"
+CURATION = "Constitution of India (v1)"
+PREAMBLE_SWARM = "Preamble (v1)"
+SCHEDULES_SWARM = "Schedules (v1)"
 PARTS = [
     ("I", "The Union and Its Territory"),
     ("II", "Citizenship"),
@@ -926,7 +926,7 @@ def build():
                                "creator": CREATOR, "attributes": [], "sources": [], "createdAt": CREATED_AT})
     total_rules = build_preamble(graph, B.today["PREAMBLE"]["words"])
     for part, title in PARTS:
-        swarm_id = _new_swarm(graph, f"Part {part}. {title} (ver 1)")
+        swarm_id = _new_swarm(graph, f"Part {part}. {title} (v1)")
         for art in part_ids[part]:
             v = V[art]
             loc_id = _new_location(graph, swarm_id, location_name(art, v["title"]),

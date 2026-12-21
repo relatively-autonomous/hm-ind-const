@@ -149,7 +149,7 @@ export default function App() {
     setSearchSelectKey((k) => k + 1);
   };
 
-  const graphName = convertedGraph?.name ?? "Constitution of India";
+  const graphName = convertedGraph?.name ?? "Constitution of India (v1)";
   const graphId = convertedGraph?.id ?? "constitution-of-india";
   const currentGraph: SourceGraph | null = convertedGraph;
 

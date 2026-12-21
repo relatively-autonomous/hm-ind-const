@@ -101,7 +101,7 @@ export function graphJsonToSourceGraph(read: ReadGraph): SourceGraph {
   }
   return {
     id: "constitution-of-india",
-    name: read.curations?.[0]?.name ?? "Constitution of India",
+    name: read.curations?.[0]?.name ?? "Constitution of India (v1)",
     nodes,
     edges,
     createdAt: Date.now(),

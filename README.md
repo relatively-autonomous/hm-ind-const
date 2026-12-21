@@ -2,7 +2,7 @@
 
 Version 1 base of the **Indian constitutional law** curation for [Hyvmind](https://github.com/relatively-autonomous/hyvmind): the Constitution of India as a five-node knowledge graph, ready to import and extend.
 
-**Download v1:** [`constitution-of-india.zip`](https://github.com/relatively-autonomous/hm-ind-const/releases/download/v1/constitution-of-india.zip) (4.2 MB, GitHub Release [v1](https://github.com/relatively-autonomous/hm-ind-const/releases/tag/v1)) — sha256 `42db57514f52fab24ecaf89f60a791df55555d3b1a19f167ee816430415a5156`
+**Download v1:** [`constitution-of-india.zip`](https://github.com/relatively-autonomous/hm-ind-const/releases/download/v1/constitution-of-india.zip) (4.2 MB, GitHub Release [v1](https://github.com/relatively-autonomous/hm-ind-const/releases/tag/v1)) — sha256 `02172337ba215d2725334ad8478e0c00a0c6bbc0de67e5fce4a227ea319a721c`
 
 ## What this is
 
@@ -12,14 +12,14 @@ Hyvmind organises legal knowledge as a strict five-level hierarchy:
 curation → swarm → location → lawEntity (law token) → interpEntity (interpretation token)
 ```
 
-This repository serves version 1 of one curation, **`Constitution of India`**. It is built by taking the data of [leanvidhan](https://github.com/Kuberwastaken/leanvidhan) (the Indian Constitution Lean formalisation project, forked here) and mapping it onto Hyvmind's five-node hierarchy. The original leanvidhan data, Lean sources, tools and site stay in the repo as the source from which the graph is generated; this repo is not for Lean development of leanvidhan itself.
+This repository serves version 1 of one curation, **`Constitution of India (v1)`**. It is built by taking the data of [leanvidhan](https://github.com/Kuberwastaken/leanvidhan) (the Indian Constitution Lean formalisation project, forked here) and mapping it onto Hyvmind's five-node hierarchy. The original leanvidhan data, Lean sources, tools and site stay in the repo as the source from which the graph is generated; this repo is not for Lean development of leanvidhan itself.
 
 ## What v1 contains
 
 | Level | Count | Names | Payload |
 |---|---|---|---|
-| Curation | 1 | `Constitution of India` | no attributes |
-| Swarm | 28 | `Preamble (ver 1)`; `Part {roman}. {Title} (ver 1)` for Parts I–XXII (incl. IVA, IXA, IXB, XIVA); `Schedules (ver 1)` | no attributes |
+| Curation | 1 | `Constitution of India (v1)` | no attributes |
+| Swarm | 28 | `Preamble (v1)`; `Part {roman}. {Title} (v1)` for Parts I–XXII (incl. IVA, IXA, IXB, XIVA); `Schedules (v1)` | no attributes |
 | Location | 533 | `Preamble.1`…`Preamble.15`; `Article {id}. {Title}` for all 506 articles (including the 35 omitted by amendment); `1st Schedule`…`12th Schedule` | no attributes, except Article 370: `status: inoperative` |
 | Law token (`lawEntity`) | 2,933 | citation: article clauses `19(1)(a)` (or `21` for unnumbered provisions); Preamble chunks `Preamble.N`; schedule entries `Part B.4.(1)`, `List I.1`, `1.(a)`, `IIIA` | attribute `content` = the clause's full exact words, untruncated (omitted when the clause has no own words) |
 | Interpretation token (`interpEntity`) | 2,623 | `Automated Interpretation 1`, `2`, … (numbered per law token) | attributes `kind`, `what`, `who`, `to`, `if`, `when`, `unless`, `num`, `citation` when present, plus `url` = markdown link `[Constitution of India (2026), p. N](…coi2026.pdf#page=N)` to the page in the official 2026 edition PDF where its quote starts; `content` = the `what` sentence |
@@ -39,18 +39,18 @@ This repository serves version 1 of one curation, **`Constitution of India`**. I
 1. Download [`constitution-of-india.zip`](https://github.com/relatively-autonomous/hm-ind-const/releases/download/v1/constitution-of-india.zip) from the [v1 release](https://github.com/relatively-autonomous/hm-ind-const/releases/tag/v1).
 2. In Hyvmind: **Graphs/Sources → import graph** (`parseSourceGraphZip`) and pick the ZIP.
 
-The ZIP layout holds one folder per node: `Constitution of India/<swarm>/<location>/<law token>/`. Inside a law-token folder, `_attributes.md` (YAML frontmatter) carries its `content`, and `Automated Interpretation n.md` files (frontmatter + markdown body) are the interpretation tokens. Names starting with `_` are reserved metadata; `@` is the path separator and must not appear in names. Edges come only from the hierarchy and `{name}` references in interpretation bodies.
+The ZIP layout holds one folder per node: `Constitution of India (v1)/<swarm>/<location>/<law token>/`. Inside a law-token folder, `_attributes.md` (YAML frontmatter) carries its `content`, and `Automated Interpretation n.md` files (frontmatter + markdown body) are the interpretation tokens. Names starting with `_` are reserved metadata; `@` is the path separator and must not appear in names. Edges come only from the hierarchy and `{name}` references in interpretation bodies.
 
 The full ZIP is ~3.9 MB (~5.7 MB JSON): fine on localhost, but importing it whole into hyvmind.app may exceed the browser's localStorage quota — split by swarm if needed.
 
 ## Extending the curation
 
-Anyone can extend v1 by editing the ZIP directly: unzip it, add or edit nodes/law tokens/interpretations, and re-zip with the top-level `Constitution of India/` folder.
+Anyone can extend v1 by editing the ZIP directly: unzip it, add or edit nodes/law tokens/interpretations, and re-zip with the top-level `Constitution of India (v1)/` folder.
 
-**Version rule:** every swarm's version is in its name, e.g. `Part III. Fundamental Rights (ver 1)`.
+**Version rule:** every swarm's version is in its name, e.g. `Part III. Fundamental Rights (v1)`.
 
-- When you modify a swarm (add/edit/remove any node, token or interpretation inside it), **bump that swarm's version number** in its name: `Part III. Fundamental Rights (ver 1)` → `Part III. Fundamental Rights (ver 2)`.
-- Swarms you did not touch keep `(ver 1)`.
+- When you modify a swarm (add/edit/remove any node, token or interpretation inside it), **bump that swarm's version number** in its name: `Part III. Fundamental Rights (v1)` → `Part III. Fundamental Rights (v2)`.
+- Swarms you did not touch keep `(v1)`.
 
 Keep the five-node ladder strict (swarm under curation, location under swarm, law token under location, interpretation under law token; no skipping levels), keep node names free of `@ / \ : * ? " < > |`, and keep the law token's exact words in its `content` attribute. If you rebuild with `tools/graph.py`, the same rule applies to the swarm names in `PARTS`, `PREAMBLE_SWARM` and `SCHEDULES_SWARM`.
 
