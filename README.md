@@ -38,7 +38,7 @@ Every node name — curation, swarm, location, law token and interpretation toke
 
 ## Importing into Hyvmind
 
-1. Download [`constitution-of-india.zip`](https://github.com/relatively-autonomous/hm-ind-const/releases/download/v1/constitution-of-india.zip) from the [v1 release](https://github.com/relatively-autonomous/hm-ind-const/releases/tag/v1).
+1. Download [`constitution-of-india.zip`](https://github.com/relatively-autonomous/hm-ind-const/releases/download/v1/constitution-of-india.zip?rev=046b7bf) from the [v1 release](https://github.com/relatively-autonomous/hm-ind-const/releases/tag/v1).
 2. In Hyvmind: **Graphs/Sources → import graph** (`parseSourceGraphZip`) and pick the ZIP.
 
 The ZIP layout holds one folder per node: `Constitution of India (v1)/<swarm>/<location>/<law token>/`. Inside a law-token folder, `_attributes.md` (YAML frontmatter) carries its `content`, and `Automated Interpretation n (v1).md` files (frontmatter + markdown body) are the interpretation tokens. A location folder carries `_attributes.md` when the location has attributes (in v1, only Article 370's `status: inoperative`). Names starting with `_` are reserved metadata; `@` is the path separator and must not appear in names. Edges come only from the hierarchy and `{name}` references in interpretation bodies.
