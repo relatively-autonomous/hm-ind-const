@@ -20,7 +20,7 @@ This repository serves version 1 of one curation, **`Constitution of India`**. I
 |---|---|---|---|
 | Curation | 1 | `Constitution of India` | no attributes |
 | Swarm | 28 | `Preamble (ver 1)`; `Part {roman}. {Title} (ver 1)` for Parts I–XXII (incl. IVA, IXA, IXB, XIVA); `Schedules (ver 1)` | no attributes |
-| Location | 533 | `Preamble.1`…`Preamble.15`; `Article {id}. {Title}` for all 506 articles (including the 35 omitted by amendment); `1st Schedule`…`12th Schedule` | no attributes |
+| Location | 533 | `Preamble.1`…`Preamble.15`; `Article {id}. {Title}` for all 506 articles (including the 35 omitted by amendment); `1st Schedule`…`12th Schedule` | no attributes, except Article 370: `status: inoperative` |
 | Law token (`lawEntity`) | 2,933 | citation: article clauses `19(1)(a)` (or `21` for unnumbered provisions); Preamble chunks `Preamble.N`; schedule entries `Part B.4.(1)`, `List I.1`, `1.(a)`, `IIIA` | attribute `content` = the clause's full exact words, untruncated (omitted when the clause has no own words) |
 | Interpretation token (`interpEntity`) | 2,623 | `Automated Interpretation 1`, `2`, … (numbered per law token) | attributes `kind`, `what`, `who`, `to`, `if`, `when`, `unless`, `num`, `citation` when present, plus `url` = markdown link `[Constitution of India (2026), p. N](…coi2026.pdf#page=N)` to the page in the official 2026 edition PDF where its quote starts; `content` = the `what` sentence |
 
