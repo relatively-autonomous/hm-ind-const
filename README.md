@@ -1,9 +1,9 @@
-<p align="center"><a href="https://leanvidhan.kuber.studio"><img src="site/card.png" alt="Leanvidhan (लीनविधान): India's Constitution, and every amendment to it, as code a computer can check" width="100%"></a></p>
+<p align="center"><a href="https://leanvidhan.kuber.studio"><img src="site/card.png" alt="Livinglaw: India's Constitution, and every amendment to it, as code a computer can check" width="100%"></a></p>
 
-<h1 align="center">Leanvidhan <sub>(लीनविधान)</sub></h1>
+<h1 align="center">Livinglaw</h1>
 
 <p align="center"><b>India's Constitution, and every amendment ever made to it, as code a computer can check.</b><br>
-<i>Lean</i> + <i>Samvidhan</i>. Written in Lean 4, with a language anyone can use to write a law and see what it would change.</p>
+Written in Lean 4, with a language anyone can use to write a law and see what it would change.</p>
 
 <p align="center">
 <a href="https://leanvidhan.kuber.studio"><img alt="Site" src="https://img.shields.io/badge/site-leanvidhan.kuber.studio-e8573d?style=flat-square"></a>
@@ -140,7 +140,7 @@ theorem partIII_ok : partIII.all Article.ok = true := by decide +kernel
 You need [elan](https://github.com/leanprover/elan). There is no Mathlib, so a full build takes a few minutes on a laptop.
 
 ```sh
-git clone https://github.com/Kuberwastaken/leanvidhan && cd leanvidhan
+git clone https://github.com/relatively-autonomous/livinglaw && cd livinglaw
 lake build            # checks everything
 bash tools/audit.sh   # no sorry, no native_decide, only Lean's standard axioms
 ```
@@ -205,7 +205,7 @@ The full guide is [docs/writing-bills.md](docs/writing-bills.md). To use the lib
 ```toml
 [[require]]
 name = "Leanvidhan"
-git = "https://github.com/Kuberwastaken/leanvidhan"
+git = "https://github.com/relatively-autonomous/livinglaw"
 rev = "main"
 ```
 
@@ -228,6 +228,7 @@ The [editor](https://leanvidhan.kuber.studio/write/) shows the words of any arti
 | [`tools/`](tools) | the Python that fetches, parses, replays, checks and generates |
 | [`site/`](site) | the website, built to static files by `python site/build.py` |
 | [`docs/`](docs) | how to write a bill, a history, and how rules were read |
+| [`graph-ui/`](graph-ui) | Hyvmind's graph detail UI ported for viewing `data/graph.json` on localhost (see [Hyvmind graph](#hyvmind-graph)) |
 
 Key data:
 
@@ -241,12 +242,68 @@ Key data:
 | `data/attempts.json`, `data/proposals.json` | every amendment bill on Parliament's site, and what MPs' bills ask for |
 | `data/checkup.json`, `data/central.json` | the check-up of 801 central Acts, and which mentions which |
 | `data/MANIFEST.json` | the address and sha256 of every source |
+| `data/graph.json` | the Constitution as a Hyvmind five-node knowledge graph (see [Hyvmind graph](#hyvmind-graph)) |
 
 To rebuild everything from the sources, with PyMuPDF installed, run in `tools/`: `fetch.py`, `parse_today.py`, `collate_1949.py`, `notes.py`, `acts.py`, `solve.py`, `gen_lean.py`, `refs.py`, `findings.py`, `rules_lean.py`, `bills.py`, `central.py`, `checkup.py`, `attempts.py`, `faults.py`, `export.py`, `summary.py`. Then `python site/build.py && python -m http.server -d site/dist`.
 
+## Hyvmind graph
+
+`tools/graph.py` turns the data into a five-node Hyvmind knowledge graph and an importable ZIP. The original data files, Lean sources and site are untouched; the graph is a derived layer.
+
+**Files**
+
+| Path | What |
+|---|---|
+| `data/graph.json` | The graph in Hyvmind's public read shape: `{revision, curations, swarms, locations, lawTokens, interpretationTokens, edges}`; node IDs are `@`-joined name paths; attributes are `[{key, weightedValues:[{value, weight}]}]`; `revision` is a placeholder (`1`) for Hyvmind's cache-busting version counter, and `creator`/`createdAt` (`"leanvidhan"`, `0`) are placeholders (Hyvmind assigns the importer on publish). |
+| `tools/graph.py` | Builder + validator + local server. Rebuilds everything from `data/`. |
+| `build/graph/` | The same graph as a markdown/folder tree (gitignored). |
+| `build/constitution-of-india.zip` | The tree zipped for Hyvmind's **SourcesView → import graph** (`parseSourceGraphZip`). |
+| `graph-ui/` | Hyvmind's graph detail UI ported for local viewing (see its own README; files copied from hyvmind are GPL-3.0). |
+| `build/graph-ui/` | Vite build of `graph-ui/` (gitignored). |
+
+**The five-node ladder (strict: one type per level)**
+
+| Level | `type` | Count | Name | Fields |
+|---|---|---|---|---|
+| Curation | `curation` | 1 | `Constitution of India` | no attributes |
+| Swarm | `swarm` | 28 | `Preamble (ver 1)`; `Part {roman}. {Title} (ver 1)` for Parts I–XXII; `Schedules (ver 1)` | no attributes |
+| Location | `location` | 533 | `Preamble.1`…`Preamble.15`; `Article {id}. {Title}`; `1st Schedule`…`12th Schedule` | no attributes |
+| LawToken | `lawEntity` | 2,933 | citation: article clauses `19(1)(a)`, `21`; Preamble chunks `Preamble.N`; schedule entries `Part B.4.(1)`, `List I.1`, `1.(a)`, `IIIA` | one attribute `content` = the clause's full exact words (and nothing else; omitted when the clause has no own words) |
+| InterpToken | `interpEntity` | 2,623 | `Automated Interpretation 1`, `2`, … (per law token, in `data/rules` order) | attributes `kind`, `what`, `who`, `to`, `if`, `when`, `unless`, `num`, `citation` (only when present); `content` = the `what` sentence |
+
+`edges` is empty today.
+
+**How leanvidhan maps into it**
+
+- **Article locations**: every row of `data/today.jsonl` (506 articles, 35 of them omitted by amendment) under its Part. Titles come from `gen_lean.versions()` and are Title-Cased (minor words lower, `etc.` keeps its full stop; `TITLE_FIXES` covers 238; `"` becomes `'`, etc. via `NAME_TRANS`).
+- **Article law tokens**: clauses parsed from the replayed text: `(1)`, `(a)`, `(i)` markers become `19(1)(a)`; unnumbered provisions become one token (`21`). Multi-letter labels `(aa)/(ba)/(bb)/(bc)/(cc)` are supported (arts 145, 217, 239AA, 280). A wrapped line that starts with a duplicate numeric marker (art 145: `(1) of article 317.`) is treated as continuation text. Omitted clauses/articles take their last in-force words from the replay snapshots (then the 1949 `adopted` text), e.g. `19(1)(f)`, `371(1)`, `214(2)`, `366(21)`; `268A` (never in force) is a location with no law tokens. Chapeau-only clauses with no words before their subclauses (`6(b)`, `112(3)(d)`, `233A(a)`, `239AA(2),(3),(7)`, `371A(2)(e)`) exist as citation-only tokens without `content`.
+- **Rules → interp tokens**: each rule in `data/rules/<art>.json` and `data/rules/PREAMBLE.json` is matched to a clause by the position of its quote in the text — compared by `replay.core()` letters/digits/parentheses only, so quote marks, casing and line breaks don't matter. It attaches to the token owning the line where the quote starts. Unmarked continuation lines (Explanation, proviso, closing sentence) default to the previous marker's token; `OVERRIDES` fixes exceptions, and `parse_lines` moves an Explanation or a closing line to the parent clause when the parent's lead-in ends in `-`/`:`/`—` and its child list is finished. Several rules can share a law token (`Automated Interpretation 1..n`).
+- **Preamble**: `PREAMBLE_CHUNKS` in `tools/graph.py` is the hand-agreed split of the 554-char Preamble (asserted equal to the text at build time). Each chunk is a location `Preamble.1`…`Preamble.15` with one law token of the same name and the chunk as `content`; the 7 Preamble rules attach to the chunk where their quote starts (`.2`, `.9`, `.10`, `.11` twice, `.12`, `.15`).
+- **Schedules**: parsed from `today.jsonl` words (no replay/rules exist for schedules). `_find_sections` splits parts/lists where the print has them: S1 `Part I.`/`Part II.`, S2 `Part A./C./D./E.`, S5 `Part A.–D.`, S7 `List I./II./III.`; S3 is the roman-numeral oath sections (`I`, `II`, `IIIA`, `IIIB`, `IV`…`VIII`); the rest are plain. Top-level entries are `N.` numbers with letter suffixes (`2A`, `12AA`, `20BB`), scanned in sequence (small gaps allowed); subclauses `(1)`, `(a)`, `(i)` become `Part B.4.(1)`, then `Part B.4.(1)(a)` descendants. Bare omitted entry numbers (`List I.33`, `List II.11`, `87`, `92`, `130`, `18`) become contentless tokens and are trimmed from the previous token's text. S9's trailing `Explanation` is its own token.
+
+**Build, serve, import**
+
+```sh
+python tools/graph.py                    # rebuild data/graph.json, build/graph/, ZIP
+cd graph-ui && pnpm install && pnpm build # once, or after editing graph-ui (-> build/graph-ui/)
+python tools/graph.py --serve            # http://localhost:8765/ + /graph.json
+cd graph-ui && pnpm dev                  # UI hot reload on :5173, proxies /graph.json to :8765
+```
+
+- ZIP import into Hyvmind: Graphs/Sources → **import graph** (`parseSourceGraphZip`): curation folder → swarm folders → location folders → law-token folders; `_attributes.md` (frontmatter) carries attributes (`content` on law tokens); `Automated Interpretation n.md` (YAML frontmatter + body) are interp tokens; names starting `_` are reserved; `@` is the path separator; edges only come from hierarchy and `{name}` references in interp bodies.
+- The full ZIP is ~3.9 MB (~5.7 MB JSON) — fine for localhost, but importing it whole into hyvmind.app may exceed the browser's localStorage quota; split by swarm if needed.
+
+**For agents extending it**
+
+- Add a Part's swarm by editing `PARTS` (title is passed through `titlecase`); the `(ver 1)` suffix is the version convention already used by every swarm.
+- Change rule attachment by editing `OVERRIDES` (article, exact line prefix, citation) or the parent-lead heuristic in `parse_lines`; never hard-code quotes — they are read from `data/`.
+- Changing the Preamble split means editing `PREAMBLE_CHUNKS`; the build fails if it no longer joins to the Preamble text.
+- `check_graph()` enforces the invariants: unique IDs, IDs equal to `parent@name` paths, curation/swarm/location have no attributes, law tokens only `content`, interp attributes well-formed. `data/graph.json` is written only after it passes.
+- Validation done after a build: all 2,623 rules mapped, all 2,909 `_attributes.md` in the ZIP parse as YAML, `unzip -t` clean, counts as above.
+
 ## Limits
 
-- This is an independent project, built largely by AI models under one person's direction, and not reviewed by lawyers or peers. The findings report what the text says and what the checks show, not the author's views on any law, party or policy. If something is wrong, inaccurate or harmful, please [open an issue](https://github.com/Kuberwastaken/leanvidhan/issues/new).
+- This is an independent project, built largely by AI models under one person's direction, and not reviewed by lawyers or peers. The findings report what the text says and what the checks show, not the author's views on any law, party or policy. If something is wrong, inaccurate or harmful, please [open an issue](https://github.com/relatively-autonomous/livinglaw/issues/new).
 - The rules were read by a language model. Lean checks that every quotation is exact and that no line was skipped. It does not check that a rule means what its line means.
 - The 39 tests are a choice. A bill that fails none may still be bad, and one that fails several may be doing what it set out to do.
 - The central Acts come from an open corpus that stops at 2023.
