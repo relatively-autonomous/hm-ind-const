@@ -12,7 +12,7 @@ Hyvmind organises legal knowledge as a strict five-level hierarchy:
 curation → swarm → location → lawEntity (law token) → interpEntity (interpretation token)
 ```
 
-This repository serves version 1 of one curation, **`Constitution of India (v1)`**. It is built by taking the data of [leanvidhan](https://github.com/Kuberwastaken/leanvidhan) (the Indian Constitution Lean formalisation project) and mapping it onto Hyvmind's five-node hierarchy. The original leanvidhan data, Lean sources, tools and site stay in the repo as the source from which the graph is generated; this repo is not for Lean development of leanvidhan itself.
+This repository serves version 1 of one curation, **`Constitution of India (v1)`**. It is built using leanvidhan data and mapping it onto Hyvmind's five-node hierarchy. The original leanvidhan data, Lean sources, tools and site stay in the repo as the source from which the graph is generated; this repo is not for Lean development of leanvidhan itself.
 
 ## What v1 contains
 
